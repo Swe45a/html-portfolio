@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Asma — Portfolio</title>
+  <meta name="description" content="Projects by Asma Salim" />
+  <style>
+    /* ===== Base & Theme ===== */
+    * { box-sizing: border-box; }
+    :root{
+      --bg:#ffffff; --ink:#111827; --muted:#6b7280; --line:#e5e7eb;
+      --brand:#4f46e5; --brand-600:#4338ca; --brand-50:#eef2ff;
+      --card:#ffffff; --shadow:0 6px 28px rgba(0,0,0,.08);
+    }
+    html[data-theme="dark"]{
+      --bg:#0b0f19; --ink:#e5e7eb; --muted:#9ca3af; --line:#1f2937;
+      --brand:#6366f1; --brand-600:#4f46e5; --brand-50:#151a2a;
+      --card:#0f1626; --shadow:0 8px 30px rgba(0,0,0,.35);
+    }
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    }
+
+    /* ===== Header ===== */
+    .site-header,.site-footer{
+      display:flex; align-items:center; justify-content:space-between; gap:1rem;
+      padding:1rem 1.25rem; border-bottom:1px solid var(--line);
+    }
+    .site-footer{ border-top:1px solid var(--line); border-bottom:none; }
+    .site-header h1{ margin:0; font-size:clamp(1.2rem,2.2vw,1.8rem); }
+    nav a{
+      text-decoration:none; color:#374151; margin-right:.6rem; padding:.35rem .6rem;
+      border-radius:.6rem; transition:background .15s,color .15s;
+    }
+    html[data-theme="dark"] nav a{ color:var(--muted); }
+    nav a.active, nav a:hover{ background:var(--brand-50); color:var(--ink); }
+
+    /* Theme toggle */
+    .theme-toggle{
+      border:1px solid var(--line); background:var(--card); color:var(--ink);
+      border-radius:10px; padding:.45rem .65rem; cursor:pointer; font-size:1rem;
+      display:flex; align-items:center; gap:.5rem;
+    }
+
+    /* ===== Layout ===== */
+    main{ padding:1.2rem; max-width:1100px; margin:0 auto; }
+    .lead{ color:var(--muted); margin-top:.3rem; }
+
+    /* ===== Hero ===== */
+    .hero{
+      position:relative; overflow:hidden; margin-top:.75rem; border-radius:20px;
+      padding:clamp(1.25rem,4vw,2rem);
+      display:grid; grid-template-columns:1fr auto; gap:1rem; align-items:center;
+      background:
+        radial-gradient(1200px 400px at -10% -40%, rgba(79,70,229,.20), transparent 60%),
+        radial-gradient(1200px 400px at 110% 140%, rgba(79,70,229,.18), transparent 60%),
+        linear-gradient(180deg, rgba(99,102,241,.06), rgba(99,102,241,0));
+      border:1px solid var(--line);
+    }
+    .hero-copy h2{ margin:0 0 .25rem; font-size:clamp(1.4rem,4vw,2rem); }
+    .hero-ctas{ display:flex; gap:.6rem; margin-top:.8rem; flex-wrap:wrap; }
+
+    /* Sticker with parallax */
+    .hero-sticker{
+      width:clamp(120px,18vw,220px);
+      filter:drop-shadow(0 18px 24px rgba(0,0,0,.25));
+      transform:translate3d(0,0,0);
+      transition:transform .15s ease;
+      user-select:none; pointer-events:none; 
+    }
+
+    /* ===== Buttons ===== */
+    .button{
+      display:inline-block; padding:.65rem 1rem; border-radius:12px; font-weight:600;
+      border:1px solid var(--brand-600); background:var(--brand); color:#fff; text-decoration:none;
+      box-shadow:var(--shadow); transform:translateZ(0);
+    }
+    .button:hover{ filter:brightness(1.05); }
+    .button:active{ transform:translateY(1px); }
+    .button.outline{ background:transparent; color:var(--brand-600); }
+
+    /* ===== Projects Grid ===== */
+    .projects{
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+      gap:1rem; margin-top:1.25rem;
+    }
+    .card{
+      position:relative; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+      background:var(--card);
+      transition:transform .15s, box-shadow .15s, border-color .15s, opacity .3s;
+      opacity:.0; transform:translateY(8px);
+    }
+    .card.reveal{ opacity:1; transform:translateY(0); }
+    .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); border-color:rgba(79,70,229,.25); }
+    .card-link{ color:inherit; text-decoration:none; display:grid; grid-template-rows:auto 1fr; height:100%; }
+    .thumb{
+      background:linear-gradient(135deg, rgba(79,70,229,.12), rgba(79,70,229,.02));
+    }
+    .thumb img{ width:100%; height:200px; object-fit:cover; display:block; }
+    .card-body{ padding:.85rem .95rem 1rem; }
+    .card h3{ margin:0 0 .3rem; font-size:1.05rem; }
+    .subtitle{ margin:0; color:var(--muted); font-size:.92rem; }
+    .desc{ margin:.4rem 0 0; color:#374151; }
+    html[data-theme="dark"] .desc{ color:#cbd5e1; }
+
+    .callouts{ margin:2rem 0 1.2rem; display:flex; gap:.75rem; flex-wrap:wrap; }
+    .site-footer small{ color:var(--muted); }
+
+    /* Responsive */
+    @media (max-width:820px){
+      .hero{ grid-template-columns:1fr; }
+      .hero-sticker{ justify-self:end; }
+    }
+    @media (max-width:560px){
+      .hero-ctas{ justify-content:flex-start; }
+      .hero-sticker{ justify-self:center; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Asma Salim — Portfolio</h1>
+    <nav aria-label="Primary">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="aboutAsma.html">About Me</a>
+      <a href="contactAsma.html">Contact</a>
+    </nav>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme">🌙</button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-label="Intro" id="hero">
+      <div class="hero-copy">
+        <h2>Welcome! </h2>
+        <p class="lead">Here are a few of my recent projects. Click a card to view the full page.</p>
+        <div class="hero-ctas">
+          <a class="button" href="#projects">See Projects</a>
+          <a class="button outline" href="contactAsma.html">Contact Me</a>
+        </div>
+      </div>
+
+      <!-- images/asma-sticker.png src -->
+      <img
+        class="hero-sticker"
+        src="assets/images/me.png"
+        alt="Asma celebratory sticker"
+        width="220" height="220"
+        loading="eager" decoding="async" draggable="false"
+        id="sticker"
+      />
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="projects" aria-label="Project previews">
+      <article class="card">
+        <a href="public/project1.html" class="card-link">
+          <figure class="thumb">
+            <img src="assets/images/project1-preview.jpg" alt="Screenshot of Project One" height="200" loading="lazy" decoding="async" />
+          </figure>
+          <div class="card-body">
+            <h3>Project One</h3>
+            <p class="subtitle">HTML/CSS/JS or React</p>
+            <p class="desc">One or two lines about what this project does and why it’s cool.</p>
+          </div>
+        </a>
+      </article>
+
+      <article class="card">
+        <a href="public/project2.html" class="card-link">
+          <figure class="thumb">
+            <img src="assets/images/project2-preview.jpg" alt="Screenshot of Project Two" height="200" loading="lazy" decoding="async" />
+          </figure>
+          <div class="card-body">
+            <h3>Project Two</h3>
+            <p class="subtitle">Flutter app or Node API</p>
+            <p class="desc">A quick explanation of functionality, stack, and your role.</p>
+          </div>
+        </a>
+      </article>
+    </section>
+
+    <section class="callouts">
+      <a class="button" href="aboutAsma.html">About Me</a>
+      <a class="button outline" href="contactAsma.html">Contact Me</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> Asma. All rights reserved.</small>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal cards on view
+    const io = new IntersectionObserver((entries)=>entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('reveal'); io.unobserve(e.target); }
+    }), {threshold:.15});
+    document.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+    // Theme toggle with persistence
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    // If nothing stored, respect OS preference
+    if(!localStorage.getItem('theme')){
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+    } else {
+      root.setAttribute('data-theme', localStorage.getItem('theme'));
+    }
+    function updateToggleIcon(){
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      toggle.textContent = isDark ? '☀️' : '🌙';
+      toggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    updateToggleIcon();
+    toggle.addEventListener('click', ()=>{
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateToggleIcon();
+    });
+
+    // Parallax on sticker
+    const hero = document.getElementById('hero');
+    const sticker = document.getElementById('sticker');
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(!reduceMotion && hero && sticker){
+      hero.addEventListener('mousemove', (e)=>{
+        const rect = hero.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;  // 0..1
+        const y = (e.clientY - rect.top) / rect.height;  // 0..1
+        const dx = (x - 0.5) * 20; // قوة الحركة (بيكسل)
+        const dy = (y - 0.5) * 20;
+        sticker.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+      });
+      hero.addEventListener('mouseleave', ()=>{
+        sticker.style.transform = 'translate3d(0,0,0)';
+      });
+    }
+  </script>
+</body>
+</html>

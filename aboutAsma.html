@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Asma</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>About Me</h1>
+    <nav aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="aboutAsma.html" class="active">About Me</a>
+      <a href="contactAsma.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="about">
+      <img src="images/me.png" alt="Photo of Asma" height="200" />
+      <div>
+        <h2>Hi, I’m Asma 👩‍💻</h2>
+        <p>
+          Software engineer passionate about web & mobile development. I enjoy building
+          clean UIs and practical backends. Recently learning React and exploring
+          Flutter for mobile.
+        </p>
+        <p>
+          Outside code, I love travel and design. This portfolio highlights a few things
+          I’ve built and what I’m experimenting with next.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>© <span id="year"></span> Asma. All rights reserved.</small>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
